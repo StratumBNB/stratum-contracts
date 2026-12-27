@@ -1,0 +1,55 @@
+{
+  "chainId": 56,
+  "deployBlock": 141482427,
+  "rootHistorySize": 1048576,
+  "contracts": {
+    "vault": {
+      "contract": "StratumVault",
+      "address": "0x74e4Eeb7942318e678de726085fa85821A8D8c9b"
+    },
+    "verifierOptimized": {
+      "contract": "VaultHonkVerifierOpt",
+      "address": "0x3EF328e5DaFDa6e5bE41571EfcE618D2B7374Dc5"
+    },
+    "verifierStock": {
+      "contract": "VaultHonkVerifier",
+      "address": "0x5377d371fD45c6f925D5b42B6b258053138bCA05"
+    },
+    "vaultSwapAdapter": {
+      "contract": "VaultSwapAdapter",
+      "address": "0xDcCC0e4f555D93780CD492E3E676dcD6F2e8647a"
+    },
+    "ticketSwapAdapter": {
+      "contract": "TicketSwapAdapter",
+      "address": "0x230F4127602671E705a87Bc009B8f2F037754E61"
+    },
+    "sessionFundingAdapter": {
+      "contract": "SessionFundingAdapter",
+      "address": "0x6462e4Bc7fDBc1516a3F572A35df44F5366B48C6"
+    },
+    "asterFundingAdapter": {
+      "contract": "AsterFundingAdapter",
+      "address": "0x77348b1A95810062D31C8487E6986656574d81DC"
+    },
+    "tokenVerifier": {
+      "contract": "OpenTokenVerifier",
+      "address": "0x1952e4f9C9C88c56384e80D6258468427F0357FB"
+    },
+    "openFourRouter": {
+      "contract": "OpenFourRouter",
+      "address": "0xC43C2300eBE283d4580fAF8FeC56DDCBd73c2A40"
+    },
+    "v3Quoter": {
+      "contract": "StratumV3Quoter",
+      "address": "0x8fBb0E373C25df6106025dc88d22CF54F5d17C20"
+    },
+    "registry": {
+      "contract": "StratumRegistry",
+      "address": "0xFfc7FfF8987bd2aA5118457f3A876e0711d053f9"
+    },
+    "registryV2": {
+      "contract": "StratumRegistryV2",
+      "address": "0xe1FbbcF45E2350552e6CCCbc61dF1bff5f8FdC9c"
+    }
+  }
+}

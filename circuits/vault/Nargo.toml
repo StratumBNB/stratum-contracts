@@ -1,0 +1,12 @@
+[package]
+name = "vault"
+type = "bin"
+authors = ["Stratum"]
+compiler_version = ">=1.0.0"
+
+[dependencies]
+# circomlib-compatible Poseidon over BN254 (Apache-2.0). Same hash as the contract (poseidon-solidity) and the client library
+# (poseidon-lite).
+# Vendored unmodified from https://github.com/noir-lang/poseidon tag v0.4.0 (archive sha256
+# 53931f2ef4219b6c5b51b70e34ff58aa8e178c5f63dd651d6e115926c1d477fa), see its LICENSE.
+poseidon = { path = "../lib/poseidon" }
