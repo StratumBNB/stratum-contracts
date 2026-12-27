@@ -95,6 +95,8 @@ test/           Foundry tests, mocks, fixtures with real proofs
 | StratumRegistry | [`0xeFA21268F26b07DA46cBB3B55c283D9524457298`](https://testnet.bscscan.com/address/0xeFA21268F26b07DA46cBB3B55c283D9524457298) |
 | StratumRegistryV2 | [`0x9c680d7A3eE66c6Fa66ec224fa316Fa951769283`](https://testnet.bscscan.com/address/0x9c680d7A3eE66c6Fa66ec224fa316Fa951769283) |
 
+Every contract in both tables, and every library they link, is also verified on Sourcify, for example the vault on [mainnet](https://repo.sourcify.dev/56/0x74e4Eeb7942318e678de726085fa85821A8D8c9b) and on [testnet](https://repo.sourcify.dev/97/0xe1abD3864F4e6996f72bC49B7386f148d6290568).
+
 Both vaults have a tree depth of 32 and a history of 1,048,576 roots. On the testnet the perps adapter pays into a mock of Aster's vault, because Aster takes no deposits there. The lists are in [`deployments/`](deployments).
 
 Two parts of the system are not in this repository: the hub, which holds the settings and fees the vault reads through `IStratumHub`, and the contract that screens deposits. The tests use small stand-ins for both (`test/mocks/TestHub.sol`, `test/mocks/TestGuard.sol`).
