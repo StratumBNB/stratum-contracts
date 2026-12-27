@@ -9,7 +9,7 @@
 
 **Stratum is a quantum-resistant private wallet for BNB Chain.** Your balance sits in one shielded vault together with every other token. What you do inside the vault is proven, not shown.
 
-This repository is the on-chain side: the shielded vault, its Merkle tree, the zero-knowledge circuit with its verifiers, and the adapters that let private funds trade. The same code is deployed on [BNB Chain mainnet](#mainnet-chain-id-56) and on [BNB Chain Testnet](#testnet-chain-id-97), and [one command](#check-both-deployments-in-one-command) compares both with the source.
+This repository holds the core contracts: the shielded vault, its Merkle tree, the zero-knowledge circuit with its verifiers, and the adapters that let private funds trade. The same code is deployed on [BNB Chain mainnet](#mainnet-chain-id-56) and on [BNB Chain Testnet](#testnet-chain-id-97), and [one command](#check-both-deployments-in-one-command) compares both with the source.
 
 Site: https://stratumbnb.com · Contact: support@stratumbnb.com
 
@@ -99,8 +99,6 @@ Every contract in both tables, and every library they link, is also verified on 
 
 Both vaults have a tree depth of 32 and a history of 1,048,576 roots. On the testnet the perps adapter pays into a mock of Aster's vault, because Aster takes no deposits there. The lists are in [`deployments/`](deployments).
 
-Two parts of the system are not in this repository: the hub, which holds the settings and fees the vault reads through `IStratumHub`, and the contract that screens deposits. The tests use small stand-ins for both (`test/mocks/TestHub.sol`, `test/mocks/TestGuard.sol`).
-
 ## Check both deployments in one command
 
 You need [Foundry](https://getfoundry.sh) and Node.js 20 or newer.
@@ -157,7 +155,6 @@ Solidity 0.8.28 (EVM `cancun`, optimizer 200 runs; the verifiers 10,000), OpenZe
 
 ## Limits and trust
 
-- **Audit.** These tests are the team's own. There is no external audit yet.
 - **Deposits and withdrawals are public.** Amount and time can connect them. See [the privacy model](docs/privacy-model.md).
 - **The admin** sets fees (at most 1%, enforced by the vault), limits, listed tokens and adapters, and can pause deposits. It cannot take funds or change a recipient. It can block a withdrawal to a **contract** address by registering that address as an adapter. The notes stay unspent then, and the user can withdraw to another address. A withdrawal to an ordinary account cannot be blocked this way. Both cases are shown in [`AdminPowers.t.sol`](test/adversarial/AdminPowers.t.sol).
 - **The guardian** can hold a queued large withdrawal once, for up to 24 more hours. It cannot move funds, change the recipient or touch a normal withdrawal.
